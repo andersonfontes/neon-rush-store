@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login | Neon Rush Store</title><style>*{box-sizing:border-box}body{margin:0;background:#100e20;color:#f5f0ff;font:16px Arial,sans-serif}header{padding:24px 8%;background:#201735;border-bottom:2px solid #bf45ff}header strong{font-size:28px;font-style:italic;color:#e776ff}main{max-width:900px;margin:40px auto;padding:0 20px}section{background:#211a35;border:1px solid #594174;border-radius:14px;padding:24px;margin-bottom:24px}h1,h2{margin-top:0}label{display:block;margin:14px 0 6px}input,button{font:inherit;border-radius:6px;padding:12px}input{width:100%;background:#100e20;border:1px solid #8167a0;color:white}button,a.nav{display:inline-block;background:#b34cf1;color:#100e20;border:0;border-radius:6px;padding:12px;font-weight:bold;cursor:pointer;margin-top:16px;text-decoration:none}button:hover,a.nav:hover{background:#e776ff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.card{background:#302449;padding:18px;border-radius:10px}.art{display:grid;place-items:center;height:100px;background:linear-gradient(135deg,#201735,#65409d);border-radius:8px;font-size:50px;color:#e776ff}#mensagem-login,#mensagem-compra{min-height:24px;font-weight:bold;color:#f4b9ff}.muted{color:#c4b6da}#saldo{color:#7affd4;font-size:24px;font-weight:bold}nav{display:flex;gap:12px;flex-wrap:wrap}footer{max-width:900px;margin:0 auto;padding:20px;color:#c4b6da}li{padding:8px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7affd4;outline-offset:3px}
+</style></head>
+<body><header><strong>NEON RUSH</strong> / PLAYER STORE</header><main><section id="login"><h1>Acesso do jogador</h1><p class="muted">Use apenas as credenciais fictícias fornecidas na atividade.</p><label for="usuario">Usuário</label><input id="usuario" autocomplete="off"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="off"><button id="entrar">Entrar</button><p id="mensagem-login" role="status"></p></section></main><footer>Ambiente fictício de treinamento · Sem compras reais</footer><script>const el = id => document.getElementById(id);
+sessionStorage.removeItem('neonRush');
+el('entrar').addEventListener('click', () => {
+ const usuario = el('usuario').value.trim(), senha = el('senha').value;
+ if (!usuario || !senha) { el('mensagem-login').textContent = 'Preencha todos os campos!'; return; }
+ if (usuario !== 'piloto') { el('mensagem-login').textContent = 'Credenciais inválidas!'; return; }
+ sessionStorage.setItem('neonRush', JSON.stringify({saldo:100,itens:[]}));
+ location.href = 'loja.html';
+});</script></body>
+</html>
