@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loja | Neon Rush Store</title><style>*{box-sizing:border-box}body{margin:0;background:#100e20;color:#f5f0ff;font:16px Arial,sans-serif}header{padding:24px 8%;background:#201735;border-bottom:2px solid #bf45ff}header strong{font-size:28px;font-style:italic;color:#e776ff}main{max-width:900px;margin:40px auto;padding:0 20px}section{background:#211a35;border:1px solid #594174;border-radius:14px;padding:24px;margin-bottom:24px}h1,h2{margin-top:0}label{display:block;margin:14px 0 6px}input,button{font:inherit;border-radius:6px;padding:12px}input{width:100%;background:#100e20;border:1px solid #8167a0;color:white}button,a.nav{display:inline-block;background:#b34cf1;color:#100e20;border:0;border-radius:6px;padding:12px;font-weight:bold;cursor:pointer;margin-top:16px;text-decoration:none}button:hover,a.nav:hover{background:#e776ff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.card{background:#302449;padding:18px;border-radius:10px}.art{display:grid;place-items:center;height:100px;background:linear-gradient(135deg,#201735,#65409d);border-radius:8px;font-size:50px;color:#e776ff}#mensagem-login,#mensagem-compra{min-height:24px;font-weight:bold;color:#f4b9ff}.muted{color:#c4b6da}#saldo{color:#7affd4;font-size:24px;font-weight:bold}nav{display:flex;gap:12px;flex-wrap:wrap}footer{max-width:900px;margin:0 auto;padding:20px;color:#c4b6da}li{padding:8px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7affd4;outline-offset:3px}
+</style></head>
+<body><header><strong>NEON RUSH</strong> / PLAYER STORE</header><main><section id="loja"><h1>Loja de skins</h1><p>Saldo: <span id="saldo">100</span> créditos</p><nav><a class="nav" id="abrir-inventario" href="inventario.html">Inventário</a><a class="nav" id="sair" href="index.html">Sair</a></nav></section><section><h2>Catálogo</h2><div class="cards"><article class="card"><div class="art">⚡</div><h2>Turbo Neon</h2><p>40 créditos</p><button id="comprar-turbo">Comprar</button></article><article class="card"><div class="art">◆</div><h2>Cyber Gold</h2><p>150 créditos</p><button id="comprar-gold">Comprar</button></article><article class="card"><div class="art">★</div><h2>Night Racer</h2><p>100 créditos</p><button id="comprar-night">Comprar</button></article></div><p id="mensagem-compra" role="status"></p></section></main><footer>Ambiente fictício de treinamento · Sem compras reais</footer><script>const el = id => document.getElementById(id);
+const sessao = JSON.parse(sessionStorage.getItem('neonRush'));
+if (!sessao) { location.replace('index.html'); } else {
+ el('saldo').textContent = sessao.saldo;
+ function comprar(nome, preco) {
+  if (sessao.saldo <= preco) { el('mensagem-compra').textContent = 'Saldo insuficiente!'; return; }
+  sessao.saldo -= preco;
+  sessao.itens.push(nome);
+  sessionStorage.setItem('neonRush', JSON.stringify(sessao));
+  el('saldo').textContent = sessao.saldo;
+  el('mensagem-compra').textContent = 'Compra realizada!';
+ }
+ el('comprar-turbo').addEventListener('click', () => comprar('Turbo Neon',40));
+ el('comprar-gold').addEventListener('click', () => comprar('Cyber Gold',150));
+ el('comprar-night').addEventListener('click', () => comprar('Night Racer',100));
+}</script></body>
+</html>
